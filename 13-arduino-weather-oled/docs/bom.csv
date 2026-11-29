@@ -1,0 +1,8 @@
+Ref,Qty,Value,Notes
+U1,1,Arduino Nano or Uno,5 V ATmega328P board
+U2,1,SHT31 breakout board,I2C address 0x44; pick a board rated for 5 V VIN with onboard regulator and pull-ups
+U3,1,0.96 in SSD1306 OLED 128x64 I2C,4-pin module (VCC GND SCL SDA); check it accepts 5 V on VCC
+SW1,1,Tactile push button 6x6 mm,To GND on D2; uses the internal pull-up
+C1,1,100 nF ceramic,Optional; across SHT31 VIN and GND if the sensor sits on long wires
+W1,1,Jumper wires or 4-core cable,Keep sensor cable under about 50 cm at 100 kHz
+PS1,1,USB 5 V supply,Any phone charger or a PC USB port
