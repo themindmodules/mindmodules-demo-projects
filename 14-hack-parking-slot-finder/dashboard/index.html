@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SlotSense demo dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f3f4f1;--card:#fff;--fg:#1c1f23;--mut:#686d75;--line:#e0e1dc;
+--wall:#3b3f46;--aisle:#e9eae5;--free:#2f9e5b;--taken:#9aa0a8;--bad:#e0a100;--path:#9cc3f5;--pick:#1a5fd0;--miss:#d23a2f;
+--za:#2f9e5b;--zb:#1a5fd0;--zc:#c2410c}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2025;--fg:#eceae6;--mut:#9ca1a9;--line:#2d3138;
+--wall:#0b0c0e;--aisle:#2a2e35;--taken:#5c626b;--path:#264d80;--pick:#7fb0ff;--zb:#7fb0ff;--zc:#f08a4b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Segoe UI,Arial,sans-serif;padding:20px 16px;max-width:1000px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);font-size:13px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;border-left:5px solid var(--taken)}
+.tile b{display:block;font-size:26px}.tile span{font-size:12px;color:var(--mut)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:14px;margin-bottom:12px}
+.controls input[type=range]{flex:1 1 260px}
+select,button{font:inherit;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+#clock{font-weight:700;font-size:18px;min-width:52px}
+.lot{display:grid;grid-template-columns:repeat(28,1fr);gap:2px;width:100%}
+.cell{aspect-ratio:1;border-radius:2px;font-size:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;overflow:hidden}
+.w{background:var(--wall)}.a{background:var(--aisle)}.p{background:var(--path)}
+.F{background:var(--free)}.O{background:var(--taken)}.X{background:var(--bad)}
+.pick{outline:3px solid var(--pick);outline-offset:1px;z-index:1}.miss{outline:2px dashed var(--miss);outline-offset:-2px}
+.lab{background:var(--wall);color:#fff}
+.legend span{display:inline-block;margin:8px 12px 0 0;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#advice{font-size:14px;margin-top:10px}
+canvas{width:100%;height:190px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tag{padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;background:var(--bad)}
+.tag.OFFLINE,.tag.STUCK-OCC{background:var(--miss)}.tag.FLAPPING{background:var(--zc)}
+.wrap{overflow-x:auto}
+</style></head><body>
+<h1>SlotSense <span style="color:var(--mut);font-weight:400">demo</span></h1>
+<div class="sub">Synthetic campus day from simulator/sim.py, 07:00 to 19:00. No real car park or sensors.</div>
+<div class="tiles" id="tiles"></div>
+<div class="card">
+ <div class="controls">
+  <span id="clock">07:00</span>
+  <input type="range" id="t" min="0" value="20" aria-label="time of day">
+  <button id="play" type="button">Play</button>
+ </div>
+ <div class="controls">
+  <label>Entering from <select id="gate"><option value="G1">G1 west gate</option><option value="G2">G2 east gate</option></select></label>
+  <label>Going to <select id="dest"><option value="L">Library (L)</option><option value="E">Engineering block (E)</option><option value="H">Hostel (H)</option></select></label>
+  <label><input type="checkbox" id="truthbox"> show the real state</label>
+ </div>
+ <div class="lot" id="lot"></div>
+ <div class="legend"><span><i class="F"></i>free</span><span><i class="O"></i>taken</span><span><i class="X"></i>sensor not trusted</span>
+  <span><i style="background:var(--path)"></i>route to the suggested slot</span><span><i style="outline:2px dashed var(--miss)"></i>shown state is wrong (real-state view)</span></div>
+ <div id="advice"></div>
+</div>
+<div class="card"><b>How full each zone is (trusted sensors only)</b>
+ <div class="legend"><span><i style="background:var(--za)"></i>zone A</span><span><i style="background:var(--zb)"></i>zone B</span><span><i style="background:var(--zc)"></i>zone C</span><span>vertical line: selected time</span></div>
+ <canvas id="chart"></canvas></div>
+<div class="card"><b>Sensor health flags for the maintenance team</b><div class="wrap"><table id="flags"><tr><th>Time</th><th>Rule</th><th>Slot</th><th>Detail</th><th>Until</th></tr></table></div></div>
+<div class="card" id="evalcard" style="display:none"><b>Check against what really happened</b><div class="wrap" id="eval"></div></div>
+<script src="data.js"></script>
+<script>
+var D = window.SLOTSENSE, R = D.map.length, C = D.map[0].length;
+var slotAt = {}; D.slots.forEach(function(s, i){ slotAt[s.r + "," + s.c] = i; });
+var cells = [], lot = document.getElementById("lot"), names = {"G":"", "L":"L", "E":"E", "H":"H"};
+var gateCells = {}; Object.keys(D.gates).forEach(function(g){ gateCells[D.gates[g].join(",")] = g; });
+for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+  var ch = D.map[r][c], e = document.createElement("div"), k = r + "," + c;
+  e.className = "cell " + (ch === "." ? "a" : ch === "S" ? "" : ch === "#" ? "w" : "lab");
+  if (ch === "G") e.textContent = gateCells[k];
+  else if (names[ch]) e.textContent = names[ch];
+  if (ch === "S") e.title = D.slots[slotAt[k]].id;
+  lot.appendChild(e); cells.push(e);
+}
+function el(t, c, h){ var e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.textContent = h; return e; }
+function clock(i){ var m = i * D.step_min; return String(7 + Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+function route(gate, slot){
+  var start = D.gates[gate], prev = {}, q = [start], seen = {}; seen[start.join(",")] = true;
+  while (q.length) {
+    var p = q.shift();
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+      var n = [p[0] + d[0], p[1] + d[1]], k = n.join(",");
+      if (n[0] < 0 || n[0] >= R || n[1] < 0 || n[1] >= C || seen[k] || D.map[n[0]][n[1]] !== ".") return;
+      seen[k] = true; prev[k] = p.join(","); q.push(n);
+    });
+  }
+  var s = D.slots[slot], best = null, bestLen = 1e9;
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+    var k = (s.r + d[0]) + "," + (s.c + d[1]); if (!seen[k]) return;
+    var len = 0, x = k; while (prev[x]) { x = prev[x]; len++; }
+    if (len < bestLen) { bestLen = len; best = k; }
+  });
+  var path = []; while (best && best !== start.join(",")) { path.push(best); best = prev[best]; }
+  return path;
+}
+var T = document.getElementById("t"); T.max = D.snaps.length - 1;
+var tiles = document.getElementById("tiles");
+function draw(){
+  var i = +T.value, view = D.snaps[i], showTruth = document.getElementById("truthbox").checked && D.truth;
+  var real = D.truth ? D.truth[i] : null, gate = document.getElementById("gate").value, dest = document.getElementById("dest").value;
+  document.getElementById("clock").textContent = clock(i);
+  var n = {F:0, O:0, X:0}; for (var j = 0; j < view.length; j++) n[view[j]]++;
+  tiles.innerHTML = "";
+  [["free now", n.F, "var(--free)"], ["taken now", n.O, "var(--taken)"], ["not trusted", n.X, "var(--bad)"]].forEach(function(x){
+    var t = el("div", "tile"); t.style.borderLeftColor = x[2]; t.appendChild(el("b", "", x[1])); t.appendChild(el("span", "", x[0])); tiles.appendChild(t);
+  });
+  if (D.eval) {
+    var a = D.eval.advice.full, t2 = el("div", "tile"); t2.style.borderLeftColor = "var(--pick)";
+    t2.appendChild(el("b", "", Math.round(100 * (a.good + a.full_ok) / a.total) + "%")); t2.appendChild(el("span", "", "good advice over the day"));
+    tiles.appendChild(t2);
+  }
+  var order = D.rank[gate + "-" + dest], pick = null;
+  for (var k = 0; k < order.length; k++) if (view[order[k]] === "F") { pick = order[k]; break; }
+  var path = pick === null ? [] : route(gate, pick), onPath = {}; path.forEach(function(p){ onPath[p] = true; });
+  for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+    var e = cells[r * C + c], ch = D.map[r][c], key = r + "," + c;
+    if (ch === ".") e.className = "cell " + (onPath[key] ? "p" : "a");
+    if (ch === "S") {
+      var s = slotAt[key], st = showTruth ? real[s] : view[s];
+      e.className = "cell " + st + (s === pick ? " pick" : "") + (showTruth && view[s] !== "X" && view[s] !== real[s] ? " miss" : "");
+      e.title = D.slots[s].id + ": shown " + ({F:"free", O:"taken", X:"not trusted"})[view[s]] + (real ? ", really " + (real[s] === "F" ? "free" : "taken") : "");
+    }
+  }
+  var adv = document.getElementById("advice");
+  if (pick === null) adv.textContent = "At " + clock(i) + " no trusted free slot. The sign at " + gate + " would show LOT FULL.";
+  else {
+    var txt = "At " + clock(i) + " a driver from " + gate + " to " + dest + " is sent to " + D.slots[pick].id + ", " + path.length + " aisle steps from the gate.";
+    if (real) txt += real[pick] === "F" ? " That slot really is free." : " That slot is really taken: the advice is wrong here.";
+    adv.textContent = txt;
+  }
+  chart(i);
+}
+function chart(cur){
+  var c = document.getElementById("chart"), dpr = window.devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
+  c.width = W * dpr; c.height = H * dpr; var g = c.getContext("2d"); g.scale(dpr, dpr);
+  var css = getComputedStyle(document.documentElement), mut = css.getPropertyValue("--mut"), L = 34, B = 20, n = D.snaps.length;
+  g.fillStyle = mut; g.font = "11px Segoe UI,Arial"; g.fillText("100%", 0, 10); g.fillText("0%", 10, H - B);
+  for (var h = 0; h <= 12; h += 2) { var x = L + (W - L - 4) * (h * 60 / D.step_min) / (n - 1); g.fillText(String(7 + h).padStart(2, "0"), x - 6, H - 4); }
+  [["A","--za"],["B","--zb"],["C","--zc"]].forEach(function(z){
+    g.strokeStyle = css.getPropertyValue(z[1]); g.lineWidth = 2; g.beginPath();
+    D.zone_ratio[z[0]].forEach(function(v, i){ var x = L + (W - L - 4) * i / (n - 1), y = 4 + (H - B - 8) * (1 - v); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.stroke();
+  });
+  var xc = L + (W - L - 4) * cur / (n - 1); g.strokeStyle = mut; g.lineWidth = 1; g.setLineDash([4, 4]);
+  g.beginPath(); g.moveTo(xc, 0); g.lineTo(xc, H - B); g.stroke(); g.setLineDash([]);
+}
+var tb = document.getElementById("flags");
+D.flags.forEach(function(f){
+  var tr = el("tr"); tr.appendChild(el("td", "", f.time));
+  var td = el("td"); td.appendChild(el("span", "tag " + f.rule, f.rule)); tr.appendChild(td);
+  tr.appendChild(el("td", "", f.slot)); tr.appendChild(el("td", "", f.detail)); tr.appendChild(el("td", "", f.until)); tb.appendChild(tr);
+});
+if (D.eval) {
+  var E = D.eval, box = document.getElementById("eval"); document.getElementById("evalcard").style.display = "block";
+  var t = el("table"), hr = el("tr"); ["Planted fault", "Slot", "From", "Caught by", "At", "Delay"].forEach(function(h){ hr.appendChild(el("th", "", h)); }); t.appendChild(hr);
+  E.faults.forEach(function(f){ var tr = el("tr"); [f.type, f.slot, f.start, f.rule, f.found || "missed", f.found ? f.delay_min + " min" : ""].forEach(function(v){ tr.appendChild(el("td", "", v)); }); t.appendChild(tr); });
+  box.appendChild(t);
+  var t2 = el("table"), h2 = el("tr"); ["View", "Slot state correct", "Advice good"].forEach(function(h){ h2.appendChild(el("th", "", h)); }); t2.appendChild(h2);
+  [["raw", "Raw sensor readings"], ["debounced", "Debounced"], ["full", "Debounced plus health rules"]].forEach(function(v){
+    var a = E.accuracy[v[0]], b = E.advice[v[0]], tr = el("tr");
+    tr.appendChild(el("td", "", v[1])); tr.appendChild(el("td", "", (100 * a.correct).toFixed(1) + "%" + (a.hidden ? " (" + (100 * a.hidden).toFixed(1) + "% hidden)" : "")));
+    tr.appendChild(el("td", "", (100 * (b.good + b.full_ok) / b.total).toFixed(1) + "% of " + b.total)); t2.appendChild(tr);
+  });
+  t2.style.marginTop = "12px"; box.appendChild(t2);
+  box.appendChild(el("div", "", "Flags on healthy sensors: " + E.false_flags + ". Drivers: " + E.drivers + ", parked: " + E.parked + "."));
+}
+var timer = null;
+document.getElementById("play").onclick = function(){
+  if (timer) { clearInterval(timer); timer = null; this.textContent = "Play"; return; }
+  this.textContent = "Pause"; var b = this;
+  timer = setInterval(function(){ if (+T.value >= +T.max) { clearInterval(timer); timer = null; b.textContent = "Play"; return; } T.value = +T.value + 1; draw(); }, 120);
+};
+["t", "gate", "dest", "truthbox"].forEach(function(id){ document.getElementById(id).addEventListener("input", draw); });
+window.addEventListener("resize", function(){ chart(+T.value); });
+draw();
+</script>
+</body></html>

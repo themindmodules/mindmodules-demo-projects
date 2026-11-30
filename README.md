@@ -19,6 +19,7 @@ with its own README, documentation, design files and BOM.
 | 11 | [stm32-pwm-motor-speed-controller](11-stm32-pwm-motor-speed-controller) | STM32 firmware | STM32F411 + DRV8871, encoder on TIM2, 100 Hz PI loop with anti-windup, live tuning over UART, loop simulator |
 | 12 | [hack-attendance-qr](12-hack-attendance-qr) | Hackathon | Rotating QR token, scan simulator, proxy and duplicate rules, self-test, dashboard, pitch and judge Q&A |
 | 13 | [arduino-weather-oled](13-arduino-weather-oled) | Arduino | SHT31 + SSD1306 OLED, CRC checked reads, min/max, 1 hour trend arrows, compile-time logic checks, wiring, test plan |
+| 14 | [hack-parking-slot-finder](14-hack-parking-slot-finder) | Hackathon | Car park simulator, sensor health rules, next-free-slot advice, dashboard, pitch and judge Q&A |
 
 ## Status
 
