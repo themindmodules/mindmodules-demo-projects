@@ -20,6 +20,7 @@ with its own README, documentation, design files and BOM.
 | 12 | [hack-attendance-qr](12-hack-attendance-qr) | Hackathon | Rotating QR token, scan simulator, proxy and duplicate rules, self-test, dashboard, pitch and judge Q&A |
 | 13 | [arduino-weather-oled](13-arduino-weather-oled) | Arduino | SHT31 + SSD1306 OLED, CRC checked reads, min/max, 1 hour trend arrows, compile-time logic checks, wiring, test plan |
 | 14 | [hack-parking-slot-finder](14-hack-parking-slot-finder) | Hackathon | Car park simulator, sensor health rules, next-free-slot advice, dashboard, pitch and judge Q&A |
+| 15 | [stm32-frequency-meter](15-stm32-frequency-meter) | STM32 firmware | TIM5 reciprocal capture below 40 kHz, TIM2 gated edge count above, overflow handling, built in test signal, CSV over USB, accuracy model |
 
 ## Status
 

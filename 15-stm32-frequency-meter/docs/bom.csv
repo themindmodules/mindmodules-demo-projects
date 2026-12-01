@@ -1,0 +1,13 @@
+Ref,Qty,Value,Notes
+Board,1,NUCLEO-F411RE,Needs the 8 MHz ST-LINK clock on HSE (see docs/cubemx-config.md). Any STM32 with two 32 bit timers works after changing pins
+U1,1,74LVC1G17 single Schmitt buffer,SOT-23-5 (DBV) on a SOT-23 to DIP adapter. Pin 2 A in. Pin 3 GND. Pin 4 Y out. Pin 5 VCC. Pin 1 not connected
+R1,1,1 kohm 0.25 W,Series resistor at the buffer input
+R2,1,100 kohm 0.25 W,Pull-down so an open input reads low
+C1,1,100 nF ceramic,Decoupling across U1 pins 5 and 3. Keep it close
+J1,1,2 pin header or BNC socket,Signal and ground in. 0 to 5 V logic only
+BB,1,Small breadboard,For U1 R1 R2 C1
+Wires,8,Jumper wires,3V3 GND PA0 PA15 to the breadboard. One jumper PA6 to J1 for the loopback test
+Cable,1,USB cable,Nucleo power and ST-LINK virtual COM port
+Tool,1,Function generator (optional),For the input stage tests in docs/test-plan.md
+Tool,1,Oscilloscope or logic analyser (optional),To check edges and CPU load
+Ref,1,Frequency reference (optional),GPS module with 1 PPS output or a lab counter for calibration

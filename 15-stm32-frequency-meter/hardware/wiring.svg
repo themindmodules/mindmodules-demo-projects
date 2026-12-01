@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1000" height="580" fill="#07120f"/>
+<g fill="none" stroke="#00e676" stroke-width="2">
+<rect x="40" y="60" width="270" height="420" rx="14" fill="#0b1f18"/>
+<rect x="420" y="60" width="300" height="420" rx="14" fill="#0b1f18" stroke-dasharray="6 5"/>
+<rect x="820" y="180" width="140" height="150" rx="14" fill="#0b1f18"/>
+<rect x="500" y="190" width="140" height="110" rx="8" fill="#10291f"/>
+</g>
+<g fill="#eafff4" font-size="20" text-anchor="middle" font-weight="700">
+<text x="175" y="95">NUCLEO-F411RE</text>
+<text x="570" y="95">input stage</text>
+<text x="570" y="117" font-size="15" font-weight="400">on a breadboard</text>
+<text x="890" y="215">J1</text>
+<text x="890" y="237" font-size="15" font-weight="400">0 to 5 V in</text>
+<text x="570" y="235" font-size="17">U1</text>
+<text x="570" y="257" font-size="14" font-weight="400">74LVC1G17</text>
+<text x="570" y="277" font-size="13" font-weight="400" fill="#9bbfae">Schmitt buffer</text>
+</g>
+<g font-size="15" fill="#9bbfae">
+<text x="60" y="155">3V3 (CN6 pin 4)</text>
+<text x="60" y="195">GND (CN6 pin 6)</text>
+<text x="60" y="255">PA0 A0  TIM5_CH1</text>
+<text x="60" y="305">PA15 CN7 pin 17  TIM2_ETR</text>
+<text x="60" y="395">PA6 D12  TIM3_CH1 gen</text>
+<text x="60" y="450">USB: power and serial</text>
+<text x="60" y="470" font-size="13">115200 8N1 on the ST-LINK COM port</text>
+</g>
+<g fill="none" stroke-width="2.5">
+<path d="M290 150H600V190" stroke="#ff5252"/>
+<path d="M290 190H460V420H700" stroke="#9bbfae"/>
+<path d="M540 300V420" stroke="#9bbfae"/>
+<path d="M500 250H330V250H290" stroke="#ffd740"/>
+<path d="M330 250V300H290" stroke="#ffd740"/>
+<path d="M820 250H760" stroke="#00b0ff"/>
+<path d="M700 250H640" stroke="#00b0ff"/>
+<path d="M680 250V340" stroke="#00b0ff"/>
+<path d="M680 370V420" stroke="#9bbfae"/>
+<path d="M440 150V158M440 182V190" stroke="#9bbfae"/>
+<path d="M820 300H790V420H700" stroke="#9bbfae"/>
+<path d="M290 390H800V270H820" stroke="#e040fb" stroke-dasharray="7 5"/>
+</g>
+<g fill="#07120f" stroke="#eafff4" stroke-width="2">
+<rect x="700" y="240" width="60" height="20" rx="3"/>
+<rect x="670" y="340" width="20" height="30" rx="3"/>
+<rect x="433" y="158" width="14" height="24" rx="2"/>
+</g>
+<g font-size="13" fill="#eafff4">
+<text x="707" y="234">R1 1k</text>
+<text x="696" y="360">R2 100k</text>
+<text x="345" y="175">C1 100n</text>
+<text x="606" y="183">5 VCC</text>
+<text x="470" y="244">4 Y</text>
+<text x="644" y="244">2 A</text>
+<text x="545" y="316">3 GND</text>
+<text x="836" y="268">signal</text>
+<text x="836" y="318">ground</text>
+</g>
+<g font-size="14">
+<text x="340" y="281" fill="#ffd740" font-size="13">to PA0 and PA15</text>
+<text x="440" y="448" fill="#e040fb">jumper PA6 to J1 for the loopback test</text>
+<text x="40" y="530" fill="#9bbfae">Low voltage only: the input takes 0 to 5 V logic. Never connect mains or anything above 5 V to J1.</text>
+<text x="40" y="552" fill="#9bbfae">C1 sits across U1 VCC and GND, close to the chip. U1 pin 1 is not connected.</text>
+</g>
+</svg>
