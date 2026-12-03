@@ -1,0 +1,2 @@
+# The sample logs use CR LF line endings on purpose (same as the card). Keep them byte for byte.
+tools/sample/*.CSV -text

@@ -1,0 +1,18 @@
+Ref,Qty,Value,Notes
+U1,1,Arduino Nano or Uno,5 V ATmega328P board; powered through VIN from the hold-up stage
+U2,1,microSD card module (SPI),Type with an onboard 3.3 V regulator and a 74LVC125A level shifter so it runs from 5 V
+CARD,1,microSD card 4 to 16 GB,SDHC; format FAT32 with the SD Association formatter; a name brand card stalls less
+J1,1,DC barrel jack 5.5 x 2.1 mm,Input 9 to 12 V DC from a regulated adapter
+D1,1,1N5819,Schottky diode in series with the input; stops the hold-up capacitor feeding back into the adapter or the divider
+C1,1,4700 uF 25 V electrolytic,Hold-up capacitor after D1; 25 V rating for a 12 V input
+C2,1,100 nF ceramic,From A3 to GND; filters the VIN sense input
+C3,1,100 nF ceramic,Across 5V and GND at the SD module pins
+C4,1,47 uF 10 V electrolytic,Across 5V and GND at the SD module pins; covers the card's write current peaks
+R1,1,47 kohm 1%,VIN sense divider top (J1 side of D1 to A3)
+R2,1,10 kohm 1%,VIN sense divider bottom (A3 to GND)
+R3,1,330 ohm,Status LED series resistor on D7
+R4-R6,3,1 kohm,Optional series resistor on each analog input A0 to A2
+LED1,1,3 mm LED any colour,Status
+SW1,1,Tactile push button 6x6 mm,Stop / start; to GND on D2; uses the internal pull-up
+J2,1,4-way screw terminal 3.5 mm,Analog inputs A0 A1 A2 and GND
+PCB1,1,Perfboard about 70 x 50 mm,Or a breadboard for the first build
