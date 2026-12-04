@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>PlotPulse demo dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f3f4ef;--card:#fff;--fg:#1d211c;--mut:#666c63;--line:#e0e2da;
+--soil:#8a5a2b;--true:#1d211c;--est:#1a5fd0;--fc:#2f9e5b;--stress:#e0a100;--wp:#d23a2f;--rain:#8fa3b8;--irr:#1a5fd0;
+--n1:#7c8a3a;--n2:#b0662d;--n3:#7a4fa0}
+@media (prefers-color-scheme:dark){:root{--bg:#131611;--card:#1c201a;--fg:#e8eae3;--mut:#9aa196;--line:#2d3229;
+--true:#e8eae3;--est:#7fb0ff;--irr:#7fb0ff;--rain:#5f7286;--n1:#a7b85a;--n2:#e0914f;--n3:#b28ad6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Segoe UI,Arial,sans-serif;padding:20px 16px;max-width:1040px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}.sub{color:var(--mut);font-size:13px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;border-left:5px solid var(--fc)}
+.tile b{display:block;font-size:24px}.tile span{font-size:12px;color:var(--mut)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:14px;margin-bottom:12px}
+.controls input[type=range]{flex:1 1 240px}
+select{font:inherit;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+#dayLab{font-weight:700;font-size:18px;min-width:70px}
+.adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.a{border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer}
+.a.sel{outline:2px solid var(--est)}
+.a .act{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700;color:#fff;background:var(--fc)}
+.a .act.WATER{background:var(--irr)}.a .act.WAIT{background:var(--rain)}.a .act.CHECK{background:var(--wp)}
+.a small{color:var(--mut);display:block;margin-top:4px}
+canvas{width:100%;height:300px;display:block}
+.legend span{display:inline-block;margin:8px 12px 0 0;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:3px;margin-right:4px;vertical-align:3px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;background:var(--stress)}
+.tag.OFFLINE,.tag.OUTLIER{background:var(--wp)}.tag.LOW-BATT{background:var(--rain)}
+.wrap{overflow-x:auto}.note{font-size:12px;color:var(--mut);margin-top:8px}
+tr.me td{font-weight:700}
+</style></head><body>
+<h1>PlotPulse <span style="color:var(--mut);font-weight:400">demo</span></h1>
+<div class="sub" id="sub"></div>
+
+<div class="tiles" id="tiles"></div>
+
+<div class="card">
+  <div class="controls">
+    <label>Morning of <span id="dayLab"></span></label>
+    <input type="range" id="day" min="1" max="30" value="12">
+    <label>Strategy <select id="strat">
+      <option value="rules">PlotPulse (health rules)</option>
+      <option value="raw">plain average of all sensors</option>
+      <option value="fixed">fixed schedule</option>
+      <option value="oracle">perfect knowledge</option>
+    </select></label>
+  </div>
+  <div class="adv" id="adv"></div>
+</div>
+
+<div class="card">
+  <h2 id="chartTitle"></h2>
+  <canvas id="chart"></canvas>
+  <div class="legend" id="legend"></div>
+  <div class="note" id="chartNote"></div>
+</div>
+
+<div class="card"><h2>Season totals, same weather and same broken sensors</h2><div class="wrap"><table id="score"></table></div>
+<div class="note">Water is for 4 plots of 500 m2. "Lost below roots" is drainage plus runoff. "Crop water use" is actual over potential crop water use.
+"Stress hours" are daylight hours when a plot was drier than the stress line.</div></div>
+
+<div class="card"><h2>Sensor flags</h2><div class="wrap"><table id="flags"></table></div></div>
+
+<div class="card"><h2>Planted faults and when they were found</h2><div class="wrap"><table id="faults"></table></div></div>
+
+<script src="data.js"></script>
+<script>
+const D = window.PLOTPULSE;
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clock = h => "day " + (Math.floor(h / 24) + 1) + " " + String(h % 24).padStart(2, "0") + ":00";
+const vwc = raw => (2950 - raw) / 3000;
+let plot = "P1";
+
+$("sub").textContent = "Synthetic 30-day season, 4 plots, 12 soil sensors, seed " + D.seed +
+  ". Not data from a real farm. Four sensor faults were planted on purpose.";
+
+function tiles() {
+  const t = D.table, found = D.detections.filter(d => d.found !== null).length;
+  const healthy = new Set(D.detections.map(d => d.node));
+  const ff = D.flags.filter(f => !healthy.has(f.node)).length;
+  const items = [
+    [t.rules.pumped_m3 + " m3", "water pumped with PlotPulse"],
+    [t.raw.pumped_m3 + " m3", "with a plain average of all sensors"],
+    [t.fixed.pumped_m3 + " m3", "with the fixed schedule"],
+    [found + " / " + D.detections.length, "planted faults caught"],
+    [ff, "flags on healthy sensors"]];
+  $("tiles").innerHTML = items.map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("");
+}
+
+function advice() {
+  const d = +$("day").value, s = $("strat").value;
+  $("dayLab").textContent = "day " + d;
+  const run = D.runs[s];
+  $("adv").innerHTML = D.plots.map(p => {
+    const a = run.advice.find(x => x.day === d && x.plot === p.id);
+    const h = (d - 1) * 24 + 5;
+    const e = run.est[p.id][h], tr = run.theta[p.id][h];
+    const est = e === null || e === undefined ? "none" : (e / 1000).toFixed(3);
+    return `<div class="a${p.id === plot ? " sel" : ""}" data-p="${p.id}">
+      <b>${p.id} ${p.name}</b> <span class="act ${a.action}">${a.action}${a.gross_mm ? " " + a.gross_mm + " mm" : ""}</span>
+      <small>${p.crop}, ${p.soil}</small><div style="font-size:13px;margin-top:6px">${a.text}</div>
+      <small>${s === "fixed" ? "" : "estimate " + est + ", "}true ${(tr / 1000).toFixed(3)}, stress line ${p.stress.toFixed(3)}</small></div>`;
+  }).join("");
+  document.querySelectorAll(".a").forEach(el => el.onclick = () => { plot = el.dataset.p; advice(); chart(); });
+}
+
+function flaggedAt(node, h) {
+  return D.flags.some(f => f.node === node && f.rule !== "LOW-BATT" && f.start <= h && (f.end === null || h < f.end));
+}
+
+function chart() {
+  const cv = $("chart"), dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const s = $("strat").value, run = D.runs[s], p = D.plots.find(x => x.id === plot);
+  const L = 44, R = 8, T = 30, B = 40, N = D.hours;
+  const lo = Math.max(0, p.wp - 0.04), hi = p.fc + 0.08;
+  const X = h => L + (W - L - R) * h / N, Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  $("chartTitle").textContent = p.id + " " + p.name + " (" + p.crop + " on " + p.soil + "): soil water through the season";
+  g.font = "11px Segoe UI, Arial"; g.fillStyle = css("--mut"); g.strokeStyle = css("--line"); g.lineWidth = 1;
+  for (let v = Math.ceil(lo * 20) / 20; v <= hi; v += 0.05) {
+    g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - R, Y(v)); g.stroke(); g.fillText(v.toFixed(2), 4, Y(v) + 4);
+  }
+  for (let d = 0; d <= 30; d += 5) g.fillText("day " + (d + 1), X(d * 24) - 10, H - B + 14);
+  [["--fc", p.fc, "field capacity"], ["--stress", p.stress, "stress line"], ["--wp", p.wp, "wilting point"]].forEach(([c, v, t]) => {
+    g.strokeStyle = css(c); g.setLineDash([5, 4]); g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - R, Y(v)); g.stroke();
+    g.setLineDash([]); g.fillStyle = css(c); g.fillText(t, W - R - 80, Y(v) - 3);
+  });
+  // rain (from the top) and irrigation (from the bottom)
+  g.fillStyle = css("--rain");
+  D.weather.forEach((w, d) => { if (w.rain > 0) { const x = X(d * 24 + w.rain_start); g.fillRect(x, T - 26, 4, Math.min(24, w.rain)); } });
+  g.fillStyle = css("--irr");
+  run.irrigation.filter(i => i.plot === plot).forEach(i => g.fillRect(X(i.h), H - B - i.mm, 3, i.mm));
+  // sensor readings (only the PlotPulse run is the recorded stream)
+  if (s === "rules") {
+    D.nodes.filter(n => n.startsWith(plot)).forEach((n, k) => {
+      const col = css("--n" + (k + 1));
+      let prev = null;
+      g.lineWidth = 1;
+      D.readings[n].forEach(([h, r]) => {
+        const v = Math.max(lo, Math.min(hi, vwc(r)));
+        const bad = flaggedAt(n, h);
+        if (prev && h - prev[0] <= 4) {
+          g.strokeStyle = col; g.globalAlpha = bad ? 0.25 : 0.7; g.setLineDash(bad ? [2, 3] : []);
+          g.beginPath(); g.moveTo(X(prev[0]), Y(prev[1])); g.lineTo(X(h), Y(v)); g.stroke();
+        }
+        prev = [h, v];
+      });
+      g.globalAlpha = 1; g.setLineDash([]);
+    });
+  }
+  const line = (arr, col, w, dash) => {
+    g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.beginPath(); let on = false;
+    arr.forEach((v, h) => { if (v === null) { on = false; return; } const y = Y(v / 1000); on ? g.lineTo(X(h), y) : g.moveTo(X(h), y); on = true; });
+    g.stroke(); g.setLineDash([]);
+  };
+  line(run.theta[plot], css("--true"), 2, [6, 3]);
+  if (s !== "fixed") line(run.est[plot], css("--est"), 2.2);
+  const h = (+$("day").value - 1) * 24 + 5;
+  g.strokeStyle = css("--fg"); g.lineWidth = 1; g.globalAlpha = 0.4;
+  g.beginPath(); g.moveTo(X(h), T); g.lineTo(X(h), H - B); g.stroke(); g.globalAlpha = 1;
+  const items = [["--true", "true soil water"], ["--irr", "irrigation (bars, mm)"], ["--rain", "rain (bars from the top)"]];
+  if (s !== "fixed") items.splice(1, 0, ["--est", "what the strategy believed"]);
+  if (s === "rules") D.nodes.filter(n => n.startsWith(plot)).forEach((n, k) => items.push(["--n" + (k + 1), n]));
+  $("legend").innerHTML = items.map(([c, t]) => `<span><i style="background:${css(c)}"></i>${t}</span>`).join("");
+  $("chartNote").textContent = s === "rules"
+    ? "Thin lines are the three sensors. A dotted, faded line means the sensor is flagged and not trusted. Click a plot above to switch."
+    : "Sensor lines are shown only for the PlotPulse run, which is the recorded demo stream. Click a plot above to switch.";
+}
+
+function score() {
+  const names = {fixed: "fixed schedule", raw: "plain average", rules: "PlotPulse", oracle: "perfect knowledge"};
+  $("score").innerHTML = "<tr><th>Strategy</th><th>Water m3</th><th>Waterings</th><th>Lost below roots mm</th><th>Crop water use</th><th>Stress hours</th></tr>" +
+    Object.keys(names).map(k => { const t = D.table[k];
+      return `<tr class="${k === "rules" ? "me" : ""}"><td>${names[k]}</td><td class="n">${t.pumped_m3}</td><td class="n">${t.waterings}</td><td class="n">${t.drain_mm}</td><td class="n">${t.et_ratio}%</td><td class="n">${t.stress_h}</td></tr>`; }).join("");
+  $("flags").innerHTML = "<tr><th>From</th><th>Until</th><th>Rule</th><th>Sensor</th><th>Why</th></tr>" +
+    D.flags.map(f => `<tr><td>${clock(f.start)}</td><td>${f.end === null ? "still on" : clock(f.end)}</td><td><span class="tag ${f.rule}">${f.rule}</span></td><td>${f.node}</td><td>${f.text}</td></tr>`).join("");
+  $("faults").innerHTML = "<tr><th>Planted fault</th><th>Sensor</th><th>Started</th><th>Found</th><th>By rule</th><th>Delay</th></tr>" +
+    D.detections.map(d => `<tr><td>${d.kind}</td><td>${d.node}</td><td>${clock(d.start)}</td><td>${d.found === null ? "not found" : clock(d.found)}</td><td>${d.rule || ""}</td><td class="n">${d.found === null ? "" : (d.found - d.start) + " h"}</td></tr>`).join("");
+}
+
+$("day").oninput = () => { advice(); chart(); };
+$("strat").onchange = () => { advice(); chart(); };
+window.onresize = chart;
+tiles(); score(); advice(); chart();
+</script>
+</body></html>

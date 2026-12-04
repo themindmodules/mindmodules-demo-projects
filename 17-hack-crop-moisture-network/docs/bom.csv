@@ -1,0 +1,12 @@
+item,qty,part,notes
+1,6,Low power MCU board with a LoRa radio (3.3 V logic),one per sensor node; pick one with a low sleep current
+2,6,Capacitive soil moisture probe that runs at 3.3 V,check the probe has its own regulator or is rated for 3.3 V
+3,6,18650 Li-ion cell with built-in protection,known brand only
+4,6,Single 18650 holder with leads,
+5,6,Li-ion charger board with protection (1 cell),only if a small solar panel is used
+6,6,Small solar panel 5 to 6 V 1 W,optional; low voltage only
+7,6,Low dropout 3.3 V regulator with low quiescent current,if the MCU board does not have one
+8,6,Weatherproof box IP65 class with a cable gland,probe cable goes through the gland
+9,1,ESP32 dev board plus a matching LoRa module,gateway; powered from a USB 5 V adapter
+10,1,USB 5 V adapter and cable,gateway power
+11,1,Wooden stakes and cable ties,to mark and hold each node
