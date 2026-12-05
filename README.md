@@ -23,6 +23,7 @@ with its own README, documentation, design files and BOM.
 | 15 | [stm32-frequency-meter](15-stm32-frequency-meter) | STM32 firmware | TIM5 reciprocal capture below 40 kHz, TIM2 gated edge count above, overflow handling, built in test signal, CSV over USB, accuracy model |
 | 16 | [arduino-sd-data-logger](16-arduino-sd-data-logger) | Arduino | Rotating CSV files with retention, timed flush and power-fail close with a hold-up capacitor, per-line checksum, EEPROM file index, PC log checker, compile-time logic checks, wiring, test plan |
 | 17 | [hack-crop-moisture-network](17-hack-crop-moisture-network) | Hackathon | Field and probe simulator, sensor health rules, morning watering advice, dashboard, pitch and judge Q&A |
+| 18 | [stm32-spi-oled-dashboard](18-stm32-spi-oled-dashboard) | STM32 firmware | SSD1306 framebuffer, 5x7 font, partial updates over SPI DMA, two page dashboard, Python screen model, CubeMX settings, test plan |
 
 ## Status
 

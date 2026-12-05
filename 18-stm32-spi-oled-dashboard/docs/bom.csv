@@ -1,0 +1,5 @@
+Ref,Qty,Value,Notes
+Board,1,NUCLEO-F411RE,Any STM32 with SPI and DMA works after changing pins and the calibration addresses in app.c
+DISP1,1,0.96 inch OLED 128x64 SSD1306 SPI module,7 pin header GND VCC D0 D1 RES DC CS. Check it is set for 4 wire SPI
+W1,7,Female to female jumper wire 10 cm,Nucleo Arduino header to the module header
+USB,1,USB Mini-B cable,Power and serial for the Nucleo
