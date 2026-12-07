@@ -1,0 +1,8 @@
+*.o
+*.elf
+*.hex
+build/
+.vscode/
+logic_check
+logic_check.exe
+__pycache__/

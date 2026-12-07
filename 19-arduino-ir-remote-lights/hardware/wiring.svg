@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1000" height="640" fill="#0b1220"/>
+<text x="500" y="38" fill="#e8f0ff" font-size="22" font-weight="700" text-anchor="middle">Arduino IR remote light controller: wiring</text>
+
+<g stroke-width="2" fill="none">
+<rect x="370" y="90" width="200" height="380" rx="14" fill="#111c33" stroke="#5ab0ff"/>
+<rect x="30" y="90" width="260" height="200" rx="10" stroke="#ff8a8a"/>
+<rect x="30" y="330" width="260" height="170" rx="10" stroke="#7ee0a8"/>
+<rect x="650" y="90" width="320" height="410" rx="10" stroke="#ffc46b"/>
+<rect x="370" y="510" width="200" height="90" rx="10" stroke="#c49aff"/>
+</g>
+
+<g fill="#e8f0ff" font-size="18" font-weight="700" text-anchor="middle">
+<text x="470" y="122">Arduino Nano</text>
+<text x="160" y="82">12 V supply</text>
+<text x="160" y="322">IR receiver (38 kHz)</text>
+<text x="810" y="82">MOSFET channels (x3)</text>
+<text x="470" y="540">Button</text>
+</g>
+
+<g fill="#c9d6ee" font-size="14">
+<text x="50" y="125">J1 12 V 3 A adapter</text>
+<text x="50" y="150">J1 + to F1 (3 A fuse)</text>
+<text x="50" y="175">F1 out = 12 V rail</text>
+<text x="50" y="200">C3 470 uF 25 V: 12 V rail to GND</text>
+<text x="50" y="225">D1 1N5819: 12 V rail to Nano VIN</text>
+<text x="50" y="250">J1 - = GND (one star point)</text>
+<text x="50" y="275">Thick wire: 12 V rail and GND</text>
+
+<text x="50" y="365">Nano 5V to R1 100 ohm</text>
+<text x="50" y="390">R1 to receiver VS, C1 4.7 uF, C2 100 nF</text>
+<text x="50" y="415">C1, C2 other ends to GND</text>
+<text x="50" y="440">Receiver GND to GND</text>
+<text x="50" y="465">Receiver OUT to Nano D2</text>
+<text x="50" y="488">Check pin order on the datasheet</text>
+
+<text x="670" y="125">Nano D9 to R2 100 ohm to Q1 gate</text>
+<text x="670" y="148">R5 10k: Q1 gate to GND</text>
+<text x="670" y="171">Q1 drain to J2 strip -, source to GND</text>
+<text x="670" y="215">Nano D10 to R3 100 ohm to Q2 gate</text>
+<text x="670" y="238">R6 10k: Q2 gate to GND</text>
+<text x="670" y="261">Q2 drain to J3 strip -, source to GND</text>
+<text x="670" y="305">Nano D11 to R4 100 ohm to Q3 gate</text>
+<text x="670" y="328">R7 10k: Q3 gate to GND</text>
+<text x="670" y="351">Q3 drain to J4 strip -, source to GND</text>
+<text x="670" y="395">Strip + on J2, J3, J4 to the 12 V rail</text>
+<text x="670" y="418">Q1 to Q3: IRLZ44N, pins G D S</text>
+<text x="670" y="441">left to right, text side facing you</text>
+<text x="670" y="464">Tab = drain. Keep tabs apart</text>
+<text x="670" y="487">Up to 1.5 A per channel, 2.5 A total</text>
+
+<text x="390" y="565">D4 to SW1, SW1 to GND</text>
+<text x="390" y="588">Short: all on/off. Hold 2 s: learn</text>
+</g>
+
+<g fill="#e8f0ff" font-size="15">
+<text x="385" y="165">VIN</text>
+<text x="385" y="205">GND</text>
+<text x="385" y="245">5V</text>
+<text x="385" y="400">D2</text>
+<text x="385" y="445">D4</text>
+<text x="525" y="165">D9</text>
+<text x="518" y="255">D10</text>
+<text x="518" y="345">D11</text>
+<text x="518" y="430">D13 LED</text>
+</g>
+
+<g stroke-width="3" fill="none">
+<path d="M290 225H330V160H370" stroke="#ff5c5c"/>
+<path d="M290 250H340V200H370" stroke="#9aa4b8"/>
+<path d="M290 365H330V240H370" stroke="#ffd84a"/>
+<path d="M290 465H330V395H370" stroke="#4ad0ff"/>
+<path d="M470 470V510" stroke="#c49aff"/>
+<path d="M570 160H650V120" stroke="#ff9f4a"/>
+<path d="M570 250H650V210" stroke="#7ee0a8"/>
+<path d="M570 340H650V300" stroke="#5ab0ff"/>
+</g>
+
+<g fill="#8fa3c7" font-size="13">
+<text x="30" y="625">Power the Nano from USB only for programming and the first checks. Fit the fuse before connecting strips.</text>
+</g>
+</svg>

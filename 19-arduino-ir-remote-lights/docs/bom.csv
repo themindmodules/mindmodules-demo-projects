@@ -1,0 +1,19 @@
+Ref,Qty,Value,Notes
+U1,1,Arduino Nano,ATmega328P 5 V board (Uno also works with the same pins)
+U2,1,38 kHz IR receiver,TSOP38238 or VS1838B; check the pin order on its datasheet
+Q1-Q3,3,IRLZ44N,Logic level N-MOSFET TO-220; not IRFZ44N
+R1,1,100 ohm,Receiver supply filter
+R2-R4,3,100 ohm,Gate resistors
+R5-R7,3,10 kohm,Gate pull-downs
+C1,1,4.7 uF 10 V,Receiver supply filter
+C2,1,100 nF,Receiver decoupling
+C3,1,470 uF 25 V,12 V rail near the MOSFETs
+D1,1,1N5819,Schottky in series with Nano VIN for reverse polarity
+F1,1,3 A fuse and holder,Blade or 5 x 20 mm glass; right after the input jack
+J1,1,DC barrel jack 5.5 x 2.1 mm,12 V input
+J2-J4,3,2 pin screw terminal 5 mm,Strip outputs
+SW1,1,Push button,Normally open
+PSU,1,12 V 3 A adapter,Regulated and certified
+REMOTE,1,NEC IR remote,The common 21 key remote matches the default keys; any NEC remote works with learn mode
+STRIP,3,12 V single colour LED strip,Up to 1.5 A per channel and 2.5 A in total
+MISC,1,Perfboard and wire,0.5 mm2 (20 AWG) for 12 V and ground; thin wire for signals
