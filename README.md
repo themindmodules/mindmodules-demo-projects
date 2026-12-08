@@ -25,6 +25,7 @@ with its own README, documentation, design files and BOM.
 | 17 | [hack-crop-moisture-network](17-hack-crop-moisture-network) | Hackathon | Field and probe simulator, sensor health rules, morning watering advice, dashboard, pitch and judge Q&A |
 | 18 | [stm32-spi-oled-dashboard](18-stm32-spi-oled-dashboard) | STM32 firmware | SSD1306 framebuffer, 5x7 font, partial updates over SPI DMA, two page dashboard, Python screen model, CubeMX settings, test plan |
 | 19 | [arduino-ir-remote-lights](19-arduino-ir-remote-lights) | Arduino | NEC decoder without a library, 3 MOSFET dimmer channels with gamma and fades, hold and repeat handling, learn mode, EEPROM with CRC, PC timing decoder, compile-time logic checks, wiring, test plan |
+| 20 | [hobby-battery-capacity-tester](20-hobby-battery-capacity-tester) | Hobby / mixed | Op-amp and MOSFET constant current load with PWM setpoint and closed loop trim, cut-off and heat limits, integer mAh and mWh counting, internal resistance, KiCad schematic, Python simulator, perfboard wiring table, safety notes, test plan |
 
 ## Status
 
