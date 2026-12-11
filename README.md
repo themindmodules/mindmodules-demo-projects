@@ -27,6 +27,7 @@ with its own README, documentation, design files and BOM.
 | 19 | [arduino-ir-remote-lights](19-arduino-ir-remote-lights) | Arduino | NEC decoder without a library, 3 MOSFET dimmer channels with gamma and fades, hold and repeat handling, learn mode, EEPROM with CRC, PC timing decoder, compile-time logic checks, wiring, test plan |
 | 20 | [hobby-battery-capacity-tester](20-hobby-battery-capacity-tester) | Hobby / mixed | Op-amp and MOSFET constant current load with PWM setpoint and closed loop trim, cut-off and heat limits, integer mAh and mWh counting, internal resistance, KiCad schematic, Python simulator, perfboard wiring table, safety notes, test plan |
 | 21 | [pcb-rc-filter-board](21-pcb-rc-filter-board) | PCB | Passive 2 stage RC filter with 1 or 2 stage jumper, cutoff maths and response script, measurement guide, KiCad schematic, PCB and gerbers |
+| 22 | [hobby-usb-fan-controller](22-hobby-usb-fan-controller) | Hobby / mixed | Nano + IRLZ44N 25 kHz PWM, pot and NTC auto mode, kick-start, KiCad schematic (ERC clean), perfboard guide, Python sim |
 
 ## Status
 
