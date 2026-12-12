@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1000" height="700" fill="#0b1220"/>
+<text x="500" y="38" fill="#e8f0ff" font-size="22" font-weight="700" text-anchor="middle">Arduino RFID access demo: wiring</text>
+
+<g stroke-width="2" fill="none">
+<rect x="370" y="90" width="230" height="400" rx="14" fill="#111c33" stroke="#5ab0ff"/>
+<rect x="30" y="90" width="300" height="230" rx="10" stroke="#ff8a8a"/>
+<rect x="30" y="360" width="300" height="300" rx="10" stroke="#7ee0a8"/>
+<rect x="640" y="90" width="330" height="270" rx="10" stroke="#ffc46b"/>
+<rect x="640" y="400" width="330" height="260" rx="10" stroke="#c49aff"/>
+</g>
+
+<g fill="#e8f0ff" font-size="18" font-weight="700" text-anchor="middle">
+<text x="485" y="122">Arduino Nano</text>
+<text x="180" y="82">5 V supply</text>
+<text x="180" y="352">MFRC522 reader (3.3 V part)</text>
+<text x="805" y="82">Solenoid driver</text>
+<text x="805" y="392">LEDs, buzzer, inputs</text>
+</g>
+
+<g fill="#c9d6ee" font-size="14">
+<text x="50" y="125">J1 5 V 2 A adapter</text>
+<text x="50" y="150">J1 + to F1 (2 A fuse)</text>
+<text x="50" y="175">F1 out = 5 V rail</text>
+<text x="50" y="200">C1 1000 uF + C2 100 nF: rail to GND</text>
+<text x="50" y="225">D2 1N5819: rail to Nano 5V pin</text>
+<text x="50" y="250">(band toward the Nano)</text>
+<text x="50" y="275">J1 - = GND (one point near C1)</text>
+<text x="50" y="300">Thick wire: rail, solenoid, Q1 ground</text>
+
+<text x="50" y="395">U3 MCP1700-3302: VIN from Nano 5V</text>
+<text x="50" y="418">C3 1 uF in, C4 1 uF + C5 100 nF out</text>
+<text x="50" y="441">U3 VOUT to reader 3.3V, GND to GND</text>
+<text x="50" y="474">Dividers: Nano pin, 1k, reader pin,</text>
+<text x="50" y="497">then 2.2k from reader pin to GND</text>
+<text x="50" y="520">D13 to SCK     D11 to MOSI</text>
+<text x="50" y="543">D10 to SDA (SS)     D9 to RST</text>
+<text x="50" y="576">MISO to D12, direct</text>
+<text x="50" y="599">IRQ not connected</text>
+<text x="50" y="632">Keep reader leads under 15 cm</text>
+
+<text x="390" y="160">D13 SCK   (divider)</text>
+<text x="390" y="185">D12 MISO  (direct)</text>
+<text x="390" y="210">D11 MOSI  (divider)</text>
+<text x="390" y="235">D10 SS    (divider)</text>
+<text x="390" y="260">D9  RST   (divider)</text>
+<text x="390" y="295">D6  solenoid gate</text>
+<text x="390" y="320">D4  green LED</text>
+<text x="390" y="345">D5  red LED</text>
+<text x="390" y="370">D7  buzzer</text>
+<text x="390" y="395">D2  exit button</text>
+<text x="390" y="420">D3  reed switch (optional)</text>
+<text x="390" y="455">5V pin: from D2, feeds U3</text>
+<text x="390" y="478">GND: common ground</text>
+
+<text x="660" y="125">D6 to R9 220 ohm to Q1 gate</text>
+<text x="660" y="150">R10 10k: Q1 gate to GND</text>
+<text x="660" y="175">Q1 IRLZ44N source to GND</text>
+<text x="660" y="200">Q1 drain to J2 pin 2 (solenoid -)</text>
+<text x="660" y="225">5 V rail to J2 pin 1 (solenoid +)</text>
+<text x="660" y="250">D1 1N5819 across J2:</text>
+<text x="660" y="275">band to pin 1 (+5 V)</text>
+<text x="660" y="310">Solenoid about 1 A, max 3 s per opening</text>
+<text x="660" y="335">Locked when unpowered: not for exits</text>
+
+<text x="660" y="435">D4 to R11 330 ohm to green LED to GND</text>
+<text x="660" y="460">D5 to R12 330 ohm to red LED to GND</text>
+<text x="660" y="485">D7 to R13 1k to Q2 BC547 base</text>
+<text x="660" y="510">Q2 emitter to GND</text>
+<text x="660" y="535">5 V rail to buzzer +, buzzer - to Q2 collector</text>
+<text x="660" y="570">SW1 exit button: D2 to GND</text>
+<text x="660" y="595">SW2 reed switch: D3 to GND</text>
+<text x="660" y="620">(closed = door shut)</text>
+<text x="660" y="645">Pull-ups are internal</text>
+</g>
+
+<g stroke="#5ab0ff" stroke-width="2" fill="none" opacity="0.7">
+<path d="M330 205 H370"/>
+<path d="M330 510 H370"/>
+<path d="M600 295 H640"/>
+<path d="M600 400 H640"/>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+Ref,Qty,Value,Notes
+U1,1,Arduino Nano,ATmega328P 5 V board
+U2,1,MFRC522 reader module,13.56 MHz RC522 board with antenna; usually comes with a card and a key tag
+U3,1,MCP1700-3302E,3.3 V 250 mA LDO in TO-92 for the reader
+Q1,1,IRLZ44N,Logic level N-MOSFET TO-220; not IRFZ44N
+Q2,1,BC547,NPN for the buzzer
+D1,1,1N5819,Flyback diode across the solenoid
+D2,1,1N5819,In series with the Nano 5V pin
+R1-R4,4,1 kohm,Top of the SPI dividers (Nano side)
+R5-R8,4,2.2 kohm,Bottom of the SPI dividers (to GND)
+R9,1,220 ohm,MOSFET gate
+R10,1,10 kohm,MOSFET gate pull-down
+R11-R12,2,330 ohm,LED resistors
+R13,1,1 kohm,Buzzer transistor base
+C1,1,1000 uF 10 V,5 V rail at the solenoid
+C2,1,100 nF,5 V rail
+C3-C4,2,1 uF ceramic,MCP1700 input and output
+C5,1,100 nF,Reader supply
+F1,1,2 A fuse and holder,5 x 20 mm glass or blade; right after the input jack
+J1,1,DC barrel jack 5.5 x 2.1 mm,5 V input
+J2,1,2 pin screw terminal 5 mm,Solenoid
+LED1,1,Green LED 5 mm,
+LED2,1,Red LED 5 mm,
+BZ1,1,Active buzzer 5 V,About 30 mA
+SW1,1,Push button,Normally open; exit button inside the door
+SW2,1,Reed switch and magnet,Optional door sensor; normally open with the magnet away
+SOL1,1,5 V solenoid lock,About 1 A (5 ohm coil); check its duty rating
+PSU,1,5 V 2 A adapter,Regulated and certified
+CARDS,1,13.56 MHz cards or tags,MIFARE Classic or NTAG; 4 or 7 byte UID
+MISC,1,Perfboard and wire,0.5 mm2 (20 AWG) for the 5 V rail and solenoid; thin wire for signals
