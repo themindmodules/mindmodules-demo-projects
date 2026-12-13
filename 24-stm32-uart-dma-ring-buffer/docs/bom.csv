@@ -1,0 +1,6 @@
+Ref,Qty,Value,Notes
+Board,1,NUCLEO-F411RE,Any STM32 with a free USART and a DMA stream for its RX works after changing pins in CubeMX
+U1,1,USB to serial adapter 3.3 V logic,CP2102 CH340 or FT232 module. Set the logic jumper to 3.3 V. Do not connect its VCC pin
+W1,3,Female to female jumper wire 10 cm,TX RX GND between the adapter and the Nucleo Arduino header
+USB1,1,USB Mini-B cable,Power and ST-LINK serial for the Nucleo
+USB2,1,USB cable for the adapter,Type depends on the adapter

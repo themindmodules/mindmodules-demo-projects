@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1000" height="520" fill="#07120f"/>
+<g fill="none" stroke="#00e676" stroke-width="2">
+<rect x="40" y="60" width="340" height="400" rx="14" fill="#0b1f18"/>
+<rect x="680" y="60" width="280" height="300" rx="14" fill="#0b1f18"/>
+<rect x="60" y="380" width="120" height="56" rx="6" fill="#10291f"/>
+<rect x="760" y="300" width="120" height="44" rx="6" fill="#10291f"/>
+</g>
+<g fill="#eafff4" font-size="20" text-anchor="middle" font-weight="700">
+<text x="210" y="95">NUCLEO-F411RE</text>
+<text x="820" y="95">USB serial adapter</text>
+<text x="820" y="117" font-size="15" font-weight="400">CP2102 / CH340 / FT232, 3.3 V logic</text>
+</g>
+<g font-size="14" fill="#9bbfae" text-anchor="middle">
+<text x="120" y="405">USB to PC</text>
+<text x="120" y="423">ST-LINK + 5 V</text>
+<text x="820" y="327">USB to PC</text>
+</g>
+
+<text x="60" y="175" font-size="15" fill="#9bbfae">D2  PA10  USART1_RX</text>
+<text x="700" y="175" font-size="15" fill="#9bbfae">TXD</text>
+<line x1="330" y1="170" x2="690" y2="170" stroke="#4fc3f7" stroke-width="3"/>
+<circle cx="330" cy="170" r="5" fill="#4fc3f7"/><circle cx="690" cy="170" r="5" fill="#4fc3f7"/>
+<text x="510" y="160" font-size="13" fill="#4fc3f7" text-anchor="middle">PC to board</text>
+
+<text x="60" y="225" font-size="15" fill="#9bbfae">D8  PA9  USART1_TX</text>
+<text x="700" y="225" font-size="15" fill="#9bbfae">RXD</text>
+<line x1="330" y1="220" x2="690" y2="220" stroke="#ffd54f" stroke-width="3"/>
+<circle cx="330" cy="220" r="5" fill="#ffd54f"/><circle cx="690" cy="220" r="5" fill="#ffd54f"/>
+<text x="510" y="210" font-size="13" fill="#ffd54f" text-anchor="middle">board to PC</text>
+
+<text x="60" y="275" font-size="15" fill="#9bbfae">GND  (CN6 pin 6)</text>
+<text x="700" y="275" font-size="15" fill="#9bbfae">GND</text>
+<line x1="330" y1="270" x2="690" y2="270" stroke="#8aa39a" stroke-width="3"/>
+<circle cx="330" cy="270" r="5" fill="#8aa39a"/><circle cx="690" cy="270" r="5" fill="#8aa39a"/>
+
+<text x="60" y="330" font-size="15" fill="#9bbfae">LD2 (PA5) green LED, on board</text>
+<text x="700" y="250" font-size="13" fill="#ff8a80">VCC: not connected</text>
+
+<g font-size="14" fill="#eafff4">
+<text x="40" y="490">TX goes to RX. Both boards run from their own USB cable. Only GND is shared.</text>
+<text x="40" y="510">Set the adapter to 3.3 V logic. USART2 (PA2/PA3) goes to the ST-LINK port for the CSV report.</text>
+</g>
+</svg>
