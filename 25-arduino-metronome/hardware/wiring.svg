@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1000" height="680" fill="#0b1220"/>
+<text x="500" y="38" fill="#e8f0ff" font-size="22" font-weight="700" text-anchor="middle">Arduino tap tempo metronome: wiring</text>
+
+<g stroke-width="2" fill="none">
+<rect x="370" y="80" width="260" height="440" rx="14" fill="#111c33" stroke="#5ab0ff"/>
+<rect x="30" y="80" width="300" height="210" rx="10" stroke="#7ee0a8"/>
+<rect x="30" y="320" width="300" height="300" rx="10" stroke="#ffc46b"/>
+<rect x="670" y="80" width="300" height="210" rx="10" stroke="#c49aff"/>
+<rect x="670" y="320" width="300" height="300" rx="10" stroke="#ff8a8a"/>
+</g>
+
+<g fill="#e8f0ff" font-size="18" font-weight="700" text-anchor="middle">
+<text x="500" y="112">Arduino Nano</text>
+<text x="180" y="72">TM1637 display</text>
+<text x="180" y="312">Buttons (all to GND)</text>
+<text x="820" y="72">Click sound</text>
+<text x="820" y="312">LEDs</text>
+</g>
+
+<g fill="#c9d6ee" font-size="14">
+<text x="50" y="118">VCC to Nano 5V</text>
+<text x="50" y="143">GND to Nano GND</text>
+<text x="50" y="168">CLK to D9</text>
+<text x="50" y="193">DIO to D10</text>
+<text x="50" y="226">Lines are open drain: the module's</text>
+<text x="50" y="249">10k pull-ups must be there (add 10k</text>
+<text x="50" y="272">to 5V on each line if not)</text>
+
+<text x="50" y="356">SW1 TAP: D2 to GND (big button)</text>
+<text x="50" y="381">SW2 START/STOP: D3 to GND</text>
+<text x="50" y="406">SW3 UP: D4 to GND</text>
+<text x="50" y="431">SW4 DOWN: D5 to GND</text>
+<text x="50" y="456">SW5 MODE: D6 to GND</text>
+<text x="50" y="491">J1 6.35 mm jack (optional):</text>
+<text x="50" y="514">tip to D2, sleeve to GND</text>
+<text x="50" y="537">for a normally open footswitch</text>
+<text x="50" y="572">No resistors: the sketch turns on</text>
+<text x="50" y="595">the internal pull-ups</text>
+
+<text x="392" y="150">D2   TAP</text>
+<text x="392" y="175">D3   START/STOP</text>
+<text x="392" y="200">D4   UP</text>
+<text x="392" y="225">D5   DOWN</text>
+<text x="392" y="250">D6   MODE</text>
+<text x="392" y="285">D7   accent LED</text>
+<text x="392" y="310">D8   beat LED</text>
+<text x="392" y="345">D9   TM1637 CLK</text>
+<text x="392" y="370">D10  TM1637 DIO</text>
+<text x="392" y="405">D11  piezo (OC2A, fixed)</text>
+<text x="392" y="440">5V   display VCC</text>
+<text x="392" y="465">GND  common ground</text>
+<text x="392" y="500">Power: USB only</text>
+
+<text x="690" y="118">D11 to R1 220 ohm</text>
+<text x="690" y="143">R1 to piezo, piezo to GND</text>
+<text x="690" y="176">Passive piezo only (no built-in</text>
+<text x="690" y="199">oscillator)</text>
+<text x="690" y="232">Accent 1984 Hz 30 ms</text>
+<text x="690" y="255">Beat 1000 Hz 25 ms</text>
+<text x="690" y="278">Between beats 698 Hz 14 ms</text>
+
+<text x="690" y="356">D7 to R2 330 ohm to green LED</text>
+<text x="690" y="381">anode, cathode to GND (accent)</text>
+<text x="690" y="416">D8 to R3 330 ohm to yellow LED</text>
+<text x="690" y="441">anode, cathode to GND (beat)</text>
+<text x="690" y="476">About 9 mA each, 60 ms flash</text>
+<text x="690" y="511">Clicks between beats do not</text>
+<text x="690" y="534">light an LED</text>
+</g>
+
+<g stroke-width="3" fill="none">
+<path d="M330 180 H370" stroke="#7ee0a8"/>
+<path d="M330 420 H370" stroke="#ffc46b"/>
+<path d="M630 180 H670" stroke="#c49aff"/>
+<path d="M630 420 H670" stroke="#ff8a8a"/>
+</g>
+
+<text x="500" y="650" fill="#8fa3c4" font-size="13" text-anchor="middle">USB 5 V only. Total current under 100 mA (estimate). See docs/build-guide.md for the full wiring table.</text>
+</svg>

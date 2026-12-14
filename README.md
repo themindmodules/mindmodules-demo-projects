@@ -30,6 +30,7 @@ with its own README, documentation, design files and BOM.
 | 22 | [hobby-usb-fan-controller](22-hobby-usb-fan-controller) | Hobby / mixed | Nano + IRLZ44N 25 kHz PWM, pot and NTC auto mode, kick-start, KiCad schematic (ERC clean), perfboard guide, Python sim |
 | 23 | [arduino-rfid-access-demo](23-arduino-rfid-access-demo) | Arduino | Nano and MFRC522 sketch with its own ISO 14443A read sequence, master card enrol, EEPROM allow-list, lockout, solenoid heat budget, 40 compile-time logic checks, AVR build script, build guide, safety notes, BOM, wiring SVG |
 | 24 | [stm32-uart-dma-ring-buffer](24-stm32-uart-dma-ring-buffer) | STM32 firmware | Circular DMA with half, full and idle line events, lock free 1 KB FIFO, CRC-16 frame parser with resync and gap timeout, error restart, PC soak script, UART timing model, CubeMX settings, test plan |
+| 25 | [arduino-metronome](25-arduino-metronome) | Arduino | Timer driven sketch, tap tempo and timing logic with 59 compile time checks, build guide, design notes, test plan, BOM, wiring SVG |
 
 ## Status
 

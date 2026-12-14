@@ -1,0 +1,15 @@
+Ref,Qty,Value,Notes
+U1,1,Arduino Nano,ATmega328P 5 V board with USB; crystal or resonator version both work
+U2,1,TM1637 4 digit display module,0.36 inch 7 segment with colon; 10 kohm pull-ups on CLK and DIO usually fitted
+BZ1,1,Passive piezo,27 mm disc in a holder or a passive buzzer; not an active buzzer
+R1,1,220 ohm,Piezo series resistor
+R2-R3,2,330 ohm,LED resistors
+LED1,1,Green LED 5 mm,Accent
+LED2,1,Yellow LED 5 mm,Beat
+SW1,1,Push button 12 mm,TAP; normally open
+SW2-SW5,4,Push button 6 x 6 mm,START/STOP; UP; DOWN; MODE; normally open
+J1,1,6.35 mm mono jack,Optional; footswitch in parallel with TAP
+FS1,1,Momentary footswitch,Optional; normally open
+R4-R5,2,10 kohm,Only if the display module has no pull-ups on CLK and DIO
+CBL,1,USB cable,Mini USB or USB-C to match the Nano
+MISC,1,Perfboard or breadboard and wire,Small enclosure optional
